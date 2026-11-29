@@ -6,6 +6,12 @@ Pick one on the TV with the remote, and switch back to LG's pointer whenever you
 
 There's a page with previews of every style: https://idk123guy5-arch.github.io/pointer-picker/
 
+![The Wii hand pointing at a tile on the TV's home screen](img/home-wii-hand.png)
+![Pointer Picker on the TV](img/picker-wii-hand.png)
+
+<sub>Screenshots from my TV. TV screenshots never show the pointer, so I added the hand in afterwards,
+at its real size and in the spot it clicks.</sub>
+
 ## You'll need
 
 - An LG TV that's **rooted**, with the [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) on it.
