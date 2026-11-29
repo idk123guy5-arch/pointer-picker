@@ -20,7 +20,7 @@ at its real size and in the spot it clicks.</sub>
 
 ## Installing
 
-1. Grab `release/com.idk.pointer_1.0.10_all.ipk`.
+1. Grab `com.idk.pointer_1.0.10_all.ipk` from [Releases](https://github.com/idk123guy5-arch/pointer-picker/releases/latest) (it's also in `release/`).
 2. Install it however you normally do: webOS Dev Manager, `ares-install`, or over SSH:
    `luna-send -n 1 luna://com.webos.appInstallService/dev/install '{"id":"com.idk.pointer","ipkUrl":"/tmp/pointer.ipk","subscribe":true}'`
 3. Open **Pointer Picker**, pick one, press OK.
