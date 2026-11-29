@@ -20,10 +20,10 @@ at its real size and in the spot it clicks.</sub>
 
 ## Installing
 
-1. Grab `com.idk.pointer_1.0.10_all.ipk` from [Releases](https://github.com/idk123guy5-arch/pointer-picker/releases/latest) (it's also in `release/`).
+1. Grab `com.idk.pointer_1.0.11_all.ipk` from [Releases](https://github.com/idk123guy5-arch/pointer-picker/releases/latest) (it's also in `release/`).
 2. Install it however you normally do: webOS Dev Manager, `ares-install`, or over SSH:
    `luna-send -n 1 luna://com.webos.appInstallService/dev/install '{"id":"com.idk.pointer","ipkUrl":"/tmp/pointer.ipk","subscribe":true}'`
-3. Open **Pointer Picker**, pick one, press OK.
+3. Open **Pointer Picker**, pick one, press OK. It checks for root first, and tells you if something is missing.
 
 The screen goes black for a few seconds after you pick. That's normal: the TV has to restart the part that
 draws the screen (`surface-manager`) before it picks up the new pointer.

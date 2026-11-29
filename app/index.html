@@ -17,6 +17,7 @@ p.sub{color:var(--dim);margin:8px 0 40px}
 .badge{font-size:18px;color:var(--ok);border:2px solid var(--ok);border-radius:99px;padding:2px 12px}
 #status{margin-top:40px;font-size:26px;color:var(--dim);min-height:36px}
 #status.err{color:var(--bad)}
+body.locked .grid{opacity:.35}
 </style></head>
 <body>
 <h1>Pointer Picker</h1>
@@ -25,12 +26,14 @@ p.sub{color:var(--dim);margin:8px 0 40px}
 <div id="status"></div>
 <script>
 var APP = '/media/developer/apps/usr/palm/applications/com.idk.pointer';
-var items = [], focus = 0, current = '', busy = false;
+var items = [], focus = 0, current = '', busy = false, rooted = false;
 
 function exec(cmd, cb) {
-  var b = new PalmServiceBridge();
-  b.onservicecallback = function (m) { var r; try { r = JSON.parse(m); } catch (e) { r = { errorText: String(m) }; } cb(r); };
-  b.call('luna://org.webosbrew.hbchannel.service/exec', JSON.stringify({ command: cmd }));
+  try {
+    var b = new PalmServiceBridge();
+    b.onservicecallback = function (m) { var r; try { r = JSON.parse(m); } catch (e) { r = { errorText: String(m) }; } cb(r); };
+    b.call('luna://org.webosbrew.hbchannel.service/exec', JSON.stringify({ command: cmd }));
+  } catch (e) { cb({ returnValue: false, errorText: String(e) }); }
 }
 function status(t, err) { var s = document.getElementById('status'); s.textContent = t; s.className = err ? 'err' : ''; }
 
@@ -44,6 +47,7 @@ function draw() {
 
 function apply(i) {
   if (busy) return;
+  if (!rooted) return; // the status line already says why
   var it = items[i];
   busy = true;
   status('Applying ' + it.name + '…');
@@ -78,9 +82,21 @@ x.onload = function () {
   items = JSON.parse(x.responseText).map(function (s) { return { id: s.id, name: s.name, preview: 'styles/' + s.id + '/preview.png' }; });
   items.push({ id: 'original', name: 'LG original', preview: 'original-preview.png' });
   draw();
-  exec('cat /media/developer/cursor/current 2>/dev/null; grep -q " /usr/share/im " /proc/mounts && echo mounted', function (r) {
-    var out = (r && r.stdoutString || '').trim().split('\n');
-    if (!r || r.returnValue === false) return status('Homebrew Channel exec failed: ' + (r && r.errorText), true);
+  // root check: swapping the pointer needs the Homebrew Channel running commands as root
+  var answered = false;
+  function notRooted(why) {
+    document.body.className = 'locked';
+    status('This TV isn’t ready for Pointer Picker: ' + why, true);
+  }
+  setTimeout(function () { if (!answered) notRooted('the Homebrew Channel didn’t answer. Is the TV rooted, with the Homebrew Channel installed?'); }, 8000);
+  status('Checking root…');
+  exec('id -u; cat /media/developer/cursor/current 2>/dev/null; grep -q " /usr/share/im " /proc/mounts && echo mounted', function (r) {
+    answered = true;
+    if (!r || r.returnValue === false)
+      return notRooted('the Homebrew Channel isn’t installed or can’t run commands' + (r && r.errorText ? ' (' + r.errorText + ')' : '') + '. This app needs a rooted TV.');
+    var out = (r.stdoutString || '').trim().split('\n');
+    if (out.shift() !== '0') return notRooted('the Homebrew Channel isn’t running as root. Root the TV, then open the Homebrew Channel once and restart the TV.');
+    rooted = true; status('');
     current = out[0] && out[0] !== 'mounted' ? out[0] : (out.indexOf('mounted') >= 0 ? 'white' : 'original');
     if (current !== 'original' && out.indexOf('mounted') < 0) current = 'original'; /* not loaded since the last restart */
     draw();
