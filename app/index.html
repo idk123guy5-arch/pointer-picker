@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pointer Picker</title>
+<style>
+:root{--bg:#0b0d10;--card:#151920;--line:#2a313d;--txt:#e8ecf2;--dim:#8a94a6;--acc:#5aa9ff;--ok:#4cc38a;--bad:#e5534b}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--txt);font:26px/1.3 "LG Smart UI",system-ui,sans-serif}
+body{padding:64px 96px}
+h1{font-size:44px;font-weight:600}
+p.sub{color:var(--dim);margin:8px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.card{background:var(--card);border-radius:20px;padding:20px;border:4px solid transparent;transition:transform .15s,border-color .15s;cursor:pointer}
+.card.focus{border-color:var(--acc);transform:scale(1.05)}
+.swatch{height:190px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#5b6472 0 50%,#2b313b 50% 100%)}
+.swatch img{max-height:160px}
+.name{margin-top:14px;font-size:26px;display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:18px;color:var(--ok);border:2px solid var(--ok);border-radius:99px;padding:2px 12px}
+#status{margin-top:40px;font-size:26px;color:var(--dim);min-height:36px}
+#status.err{color:var(--bad)}
+</style></head>
+<body>
+<h1>Pointer Picker</h1>
+<p class="sub">Pick a style with the arrows, press OK. The screen goes black for a few seconds while it loads.</p>
+<div class="grid" id="grid"></div>
+<div id="status"></div>
+<script>
+var APP = '/media/developer/apps/usr/palm/applications/com.idk.pointer';
+var items = [], focus = 0, current = '', busy = false;
+
+function exec(cmd, cb) {
+  var b = new PalmServiceBridge();
+  b.onservicecallback = function (m) { var r; try { r = JSON.parse(m); } catch (e) { r = { errorText: String(m) }; } cb(r); };
+  b.call('luna://org.webosbrew.hbchannel.service/exec', JSON.stringify({ command: cmd }));
+}
+function status(t, err) { var s = document.getElementById('status'); s.textContent = t; s.className = err ? 'err' : ''; }
+
+function draw() {
+  document.getElementById('grid').innerHTML = items.map(function (it, i) {
+    return '<div class="card' + (i === focus ? ' focus' : '') + '" data-i="' + i + '">' +
+      '<div class="swatch"><img src="' + it.preview + '"></div>' +
+      '<div class="name"><span>' + it.name + '</span>' + (it.id === current ? '<span class="badge">in use</span>' : '') + '</div></div>';
+  }).join('');
+}
+
+function apply(i) {
+  if (busy) return;
+  var it = items[i];
+  busy = true;
+  status('Applying ' + it.name + '…');
+  exec('sh ' + APP + '/apply.sh ' + it.id, function (r) {
+    busy = false;
+    var out = (r && r.stdoutString || '').trim();
+    if (/ok$/.test(out)) { current = it.id; draw(); status(it.name + ' applied. The screen blinks now.'); }
+    else status('Could not apply: ' + (out || (r && (r.errorText || r.stderrString)) || 'no answer'), true);
+  });
+}
+
+document.addEventListener('keydown', function (e) {
+  var k = e.keyCode, cols = 5, n = items.length;
+  if (k === 37) focus = Math.max(0, focus - 1);
+  else if (k === 39) focus = Math.min(n - 1, focus + 1);
+  else if (k === 38) focus = Math.max(0, focus - cols);
+  else if (k === 40) focus = Math.min(n - 1, focus + cols);
+  else if (k === 13) return apply(focus);
+  else return;
+  e.preventDefault(); draw();
+});
+document.getElementById('grid').addEventListener('click', function (e) {
+  var c = e.target.closest('.card'); if (c) { focus = +c.dataset.i; draw(); apply(focus); }
+});
+document.getElementById('grid').addEventListener('mouseover', function (e) {
+  var c = e.target.closest('.card'); if (c && +c.dataset.i !== focus) { focus = +c.dataset.i; draw(); }
+});
+
+var x = new XMLHttpRequest();
+x.open('GET', 'styles.json');
+x.onload = function () {
+  items = JSON.parse(x.responseText).map(function (s) { return { id: s.id, name: s.name, preview: 'styles/' + s.id + '/preview.png' }; });
+  items.push({ id: 'original', name: 'LG original', preview: 'original-preview.png' });
+  draw();
+  exec('cat /media/developer/cursor/current 2>/dev/null; grep -q " /usr/share/im " /proc/mounts && echo mounted', function (r) {
+    var out = (r && r.stdoutString || '').trim().split('\n');
+    if (!r || r.returnValue === false) return status('Homebrew Channel exec failed: ' + (r && r.errorText), true);
+    current = out[0] && out[0] !== 'mounted' ? out[0] : (out.indexOf('mounted') >= 0 ? 'white' : 'original');
+    if (current !== 'original' && out.indexOf('mounted') < 0) current = 'original'; /* not loaded since the last restart */
+    draw();
+  });
+};
+x.send();
+</script>
+</body></html>

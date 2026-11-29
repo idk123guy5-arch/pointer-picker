@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointer Picker</title>
+<meta name="description" content="Custom Magic Remote pointers for rooted LG webOS TVs.">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{--bg:#0b0d10;--card:#151920;--line:#2a313d;--txt:#e8ecf2;--dim:#8a94a6;--acc:#5aa9ff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:56px 20px 80px}
+header{display:flex;gap:22px;align-items:center;margin-bottom:28px}
+header img{width:88px;height:88px;border-radius:20px}
+h1{font-size:40px;line-height:1.1}
+h2{font-size:22px;margin:48px 0 14px}
+p.lead{color:var(--dim);font-size:19px;max-width:640px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+a.btn{display:inline-block;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:600;border:2px solid var(--line);color:var(--txt)}
+a.btn.main{background:var(--acc);border-color:var(--acc);color:#06101c}
+a.btn:hover{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{background:var(--card);border-radius:16px;padding:12px;border:1px solid var(--line)}
+.sw{height:130px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#5b6472 0 50%,#2b313b 50% 100%)}
+.sw img{max-height:110px;max-width:100%}
+.card span{display:block;margin-top:8px;font-size:15px}
+ol,ul{padding-left:22px;color:var(--txt)}
+li{margin:6px 0}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;word-break:break-word}
+.note{color:var(--dim);font-size:14px;margin-top:56px;border-top:1px solid var(--line);padding-top:18px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/icon.png" alt="">
+    <div>
+      <h1>Pointer Picker</h1>
+      <p class="lead">Swap the Magic Remote's blobby pointer for a proper arrow, or a Wii-style hand. Made for rooted LG TVs.</p>
+    </div>
+  </header>
+
+  <div class="btns">
+    <a class="btn main" href="release/com.idk.pointer_1.0.10_all.ipk">Download .ipk (1.0.10)</a>
+    <a class="btn" href="https://github.com/idk123guy5-arch/pointer-picker">Source code</a>
+  </div>
+
+  <h2>Pick your pointer</h2>
+  <div class="grid" id="grid"></div>
+
+  <h2>Getting it on your TV</h2>
+  <ol>
+    <li>Root your TV and get the <a href="https://github.com/webosbrew/webos-homebrew-channel">Homebrew Channel</a>.</li>
+    <li>Install the <code>.ipk</code> however you usually do (webOS Dev Manager or <code>ares-install</code> both work).</li>
+    <li>Open <b>Pointer Picker</b>, pick one, press OK. The screen goes black for a few seconds. That's normal.</li>
+  </ol>
+
+  <h2>A few things</h2>
+  <ul>
+    <li>It survives standby. To keep it after a full reboot too, copy <code>75-cursor</code> to <code>/var/lib/webosbrew/init.d/</code>.</li>
+    <li>Nothing in LG's files gets changed. Pick <b>LG original</b> to go back any time.</li>
+    <li>I've only tried it on webOS 10.3.1, so other versions are a gamble.</li>
+  </ul>
+
+  <p class="note">A fan project, not made or approved by LG or Nintendo. The Wii hand belongs to Nintendo. Rooting your TV is on you, so be careful.</p>
+</main>
+<script>
+var styles = [['white','Classic White'],['black','Midnight'],['blue','Ocean'],['mint','Mint'],['sunset','Sunset'],
+  ['lavender','Lavender'],['yellow','Highlighter'],['big','Big White'],['hand','Wii Hand'],['original','LG original']];
+document.getElementById('grid').innerHTML = styles.map(function (s) {
+  return '<div class="card"><div class="sw"><img src="img/' + s[0] + '.png" alt="' + s[1] + ' pointer"></div><span>' + s[1] + '</span></div>';
+}).join('');
+</script>
+</body>
+</html>

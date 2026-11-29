@@ -1,0 +1,30 @@
+#!/bin/sh
+# Custom pointer: puts the arrow images (/media/developer/cursor/im, made by make-cursor.js) over LG's
+# /usr/share/im, then restarts surface-manager once so it loads them (it reads them only when it starts).
+# Delete this file and restart the TV to get LG's pointer back.
+# Log: /tmp/cursor.log
+IM=/media/developer/cursor/im
+[ -f $IM/cursorTypeAszMstN.png ] || exit 0
+[ "$(cat /media/developer/cursor/current 2>/dev/null)" = original ] && exit 0 # LG's own picked in Pointer Picker
+[ -e /tmp/cursor-done ] && exit 0
+touch /tmp/cursor-done
+
+(
+  echo "cursor $(date)"
+  # wait until LG's UI has been up for a while, so the restart doesn't race its start (at most ~2 min)
+  i=0
+  while [ $i -lt 60 ] && ! systemctl is-active -q surface-manager-daemon.service; do i=$((i + 1)); sleep 2; done
+  sleep 20
+  grep -q ' /usr/share/im ' /proc/mounts || mount --bind $IM /usr/share/im || { echo "mount failed"; exit 0; }
+  echo "mounted"
+  systemctl restart surface-manager-daemon.service
+  sleep 10
+  if systemctl is-active -q surface-manager-daemon.service; then
+    echo "surface-manager restarted"
+  else
+    # it didn't come back with our images: put LG's back and start it again
+    umount /usr/share/im
+    systemctl restart surface-manager-daemon.service
+    echo "surface-manager failed; LG pointer restored"
+  fi
+) > /tmp/cursor.log 2>&1 &

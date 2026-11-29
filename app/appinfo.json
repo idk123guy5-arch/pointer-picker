@@ -1,0 +1,13 @@
+{
+  "id": "com.idk.pointer",
+  "version": "1.0.10",
+  "vendor": "idk",
+  "type": "web",
+  "main": "index.html",
+  "title": "Pointer Picker",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#0b0d10",
+  "iconColor": "#0b0d10",
+  "resolution": "1920x1080"
+}
