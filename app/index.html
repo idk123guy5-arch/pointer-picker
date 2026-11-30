@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Pointer Picker</title>
+<html><head><meta charset="utf-8"><title>Pointr</title>
 <style>
 :root{--bg:#0b0d10;--card:#151920;--line:#2a313d;--txt:#e8ecf2;--dim:#8a94a6;--acc:#5aa9ff;--ok:#4cc38a;--bad:#e5534b}
 *{box-sizing:border-box;margin:0}
@@ -20,7 +20,7 @@ p.sub{color:var(--dim);margin:8px 0 40px}
 body.locked .grid{opacity:.35}
 </style></head>
 <body>
-<h1>Pointer Picker</h1>
+<h1>Pointr</h1>
 <p class="sub">Pick a style with the arrows, press OK. The screen goes black for a few seconds while it loads.</p>
 <div class="grid" id="grid"></div>
 <div id="status"></div>
@@ -86,7 +86,7 @@ x.onload = function () {
   var answered = false;
   function notRooted(why) {
     document.body.className = 'locked';
-    status('This TV isn’t ready for Pointer Picker: ' + why, true);
+    status('This TV isn’t ready for Pointr: ' + why, true);
   }
   setTimeout(function () { if (!answered) notRooted('the Homebrew Channel didn’t answer. Is the TV rooted, with the Homebrew Channel installed?'); }, 8000);
   status('Checking root…');

@@ -1,4 +1,4 @@
-# Pointer Picker
+# Pointr
 
 I got tired of the Magic Remote's blobby drop pointer, so I made a little app that swaps it out.
 You get a proper arrow in 8 colours, or a Wii-style hand if you miss 2008 like I do.
@@ -7,7 +7,7 @@ Pick one on the TV with the remote, and switch back to LG's pointer whenever you
 There's a page with previews of every style: https://idk123guy5-arch.github.io/pointer-picker/
 
 ![The Wii hand pointing at a tile on the TV's home screen](img/home-wii-hand.png)
-![Pointer Picker on the TV](img/picker-wii-hand.png)
+![Pointr on the TV](img/picker-wii-hand.png)
 
 <sub>Screenshots from my TV. TV screenshots never show the pointer, so I added the hand in afterwards,
 at its real size and in the spot it clicks.</sub>
@@ -20,10 +20,10 @@ at its real size and in the spot it clicks.</sub>
 
 ## Installing
 
-1. Grab `com.idk.pointer_1.0.11_all.ipk` from [Releases](https://github.com/idk123guy5-arch/pointer-picker/releases/latest) (it's also in `release/`).
+1. Grab `com.idk.pointer_1.0.12_all.ipk` from [Releases](https://github.com/idk123guy5-arch/pointer-picker/releases/latest) (it's also in `release/`).
 2. Install it however you normally do: webOS Dev Manager, `ares-install`, or over SSH:
    `luna-send -n 1 luna://com.webos.appInstallService/dev/install '{"id":"com.idk.pointer","ipkUrl":"/tmp/pointer.ipk","subscribe":true}'`
-3. Open **Pointer Picker**, pick one, press OK. It checks for root first, and tells you if something is missing.
+3. Open **Pointr**, pick one, press OK. It checks for root first, and tells you if something is missing.
 
 The screen goes black for a few seconds after you pick. That's normal: the TV has to restart the part that
 draws the screen (`surface-manager`) before it picks up the new pointer.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Pointer Picker: puts a style's arrow images over LG's pointer (or puts LG's back), then restarts surface-manager,
+# Pointr: puts a style's arrow images over LG's pointer (or puts LG's back), then restarts surface-manager,
 # which loads pointer images only when it starts. Run as root (Homebrew Channel exec).  usage: apply.sh <style id|original>
 APP=$(dirname "$0")
 IM=/media/developer/cursor/im
