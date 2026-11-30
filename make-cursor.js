@@ -37,8 +37,10 @@ function meta(rel) {
         const W = i.width, H = i.height, c = document.createElement('canvas'); c.width = W; c.height = H;
         const g = c.getContext('2d'); g.drawImage(i, 0, 0); const im = g.getImageData(0, 0, W, H), d = im.data;
         const light = (p) => d[p * 4] + d[p * 4 + 1] + d[p * 4 + 2] > 600, seen = new Uint8Array(W * H), st = [];
-        for (let x = 0; x < W; x++) st.push(x, (H - 1) * W + x);
-        for (let y = 0; y < H; y++) st.push(y * W, y * W + W - 1);
+        let clear = false; for (let p = 3; p < d.length; p += 4) if (d[p] < 255) { clear = true; break; }
+        // a picture with its own transparency (a PNG cursor) is kept as it is: keying would eat its white outline
+        if (!clear) for (let x = 0; x < W; x++) st.push(x, (H - 1) * W + x);
+        if (!clear) for (let y = 0; y < H; y++) st.push(y * W, y * W + W - 1);
         while (st.length) {
           const p = st.pop(); if (seen[p] || !light(p)) continue; seen[p] = 1; d[p * 4 + 3] = 0;
           const x = p % W; if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); if (p >= W) st.push(p - W); if (p < W * (H - 1)) st.push(p + W);
@@ -109,7 +111,9 @@ function meta(rel) {
           // (the thumb sits left of the finger, so near LG's top-left click point the hand shifts right a little)
           g.shadowColor = 'transparent'; g.imageSmoothingQuality = 'high';
           const pad = 2, ar = nm.w / nm.h;
-          let h = (H - 2 * pad) * (S.fill || 0.95), w = h * ar;
+          // sized from the frame's long side: the edge frames are turned (125x90), and the pointer shouldn't shrink there
+          let h = (Math.max(W, H) - 2 * pad) * (S.fill || 0.95), w = h * ar;
+          if (h > H - 2 * pad) { h = H - 2 * pad; w = h * ar; }
           if (w > W - 2 * pad) { w = W - 2 * pad; h = w / ar; }
           const k = h / nm.h;
           const x0 = Math.min(Math.max(tip[0] - nm.tipx * k, pad), W - pad - w), y0 = Math.min(Math.max(tip[1], pad), H - pad - h);

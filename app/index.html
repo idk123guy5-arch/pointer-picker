@@ -90,7 +90,7 @@ x.onload = function () {
   }
   setTimeout(function () { if (!answered) notRooted('the Homebrew Channel didn’t answer. Is the TV rooted, with the Homebrew Channel installed?'); }, 8000);
   status('Checking root…');
-  exec('id -u; cat /media/developer/cursor/current 2>/dev/null; grep -q " /usr/share/im " /proc/mounts && echo mounted', function (r) {
+  exec('id -u; cat /media/developer/cursor/current 2>/dev/null; grep -q " /usr/share/im " /proc/mounts && echo mounted; true' /* (exec fails on a non-zero exit: not mounted isn't an error) */, function (r) {
     answered = true;
     if (!r || r.returnValue === false)
       return notRooted('the Homebrew Channel isn’t installed or can’t run commands' + (r && r.errorText ? ' (' + r.errorText + ')' : '') + '. This app needs a rooted TV.');
