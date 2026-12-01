@@ -4,7 +4,7 @@ I got tired of the Magic Remote's blobby drop pointer, so I made a little app th
 You get a macOS-style arrow, proper arrows in 7 colours, or a Wii-style hand if you miss 2008 like I do.
 Pick one on the TV with the remote, and switch back to LG's pointer whenever you want.
 
-There's a page with previews of every style: https://idk123guy5-arch.github.io/pointer-picker/
+There's a page with previews of every style: https://idk123guy5-arch.github.io/pointr/
 
 ![The Wii hand pointing at a tile on the TV's home screen](img/home-wii-hand.png)
 ![Pointr on the TV](img/picker-wii-hand.png)
@@ -20,7 +20,7 @@ at its real size and in the spot it clicks.</sub>
 
 ## Installing
 
-1. Grab `com.idk.pointer_1.0.13_all.ipk` from [Releases](https://github.com/idk123guy5-arch/pointer-picker/releases/latest) (it's also in `release/`).
+1. Grab `com.idk.pointer_1.0.14_all.ipk` from [Releases](https://github.com/idk123guy5-arch/pointr/releases/latest) (it's also in `release/`).
 2. Install it however you normally do: webOS Dev Manager, `ares-install`, or over SSH:
    `luna-send -n 1 luna://com.webos.appInstallService/dev/install '{"id":"com.idk.pointer","ipkUrl":"/tmp/pointer.ipk","subscribe":true}'`
 3. Open **Pointr**, pick one, press OK. It checks for root first, and tells you if something is missing.

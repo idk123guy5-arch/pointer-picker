@@ -88,14 +88,16 @@ x.onload = function () {
     document.body.className = 'locked';
     status('This TV isn’t ready for Pointr: ' + why, true);
   }
-  setTimeout(function () { if (!answered) notRooted('the Homebrew Channel didn’t answer. Is the TV rooted, with the Homebrew Channel installed?'); }, 8000);
+  // not final: the Homebrew Channel service can take a while to start on a cold boot; a late answer still unlocks
+  setTimeout(function () { if (!answered) notRooted('the Homebrew Channel hasn’t answered yet. Is the TV rooted, with the Homebrew Channel installed?'); }, 15000);
   status('Checking root…');
   exec('id -u; cat /media/developer/cursor/current 2>/dev/null; grep -q " /usr/share/im " /proc/mounts && echo mounted; true' /* (exec fails on a non-zero exit: not mounted isn't an error) */, function (r) {
-    answered = true;
+    answered = true; document.body.className = '';
     if (!r || r.returnValue === false)
       return notRooted('the Homebrew Channel isn’t installed or can’t run commands' + (r && r.errorText ? ' (' + r.errorText + ')' : '') + '. This app needs a rooted TV.');
     var out = (r.stdoutString || '').trim().split('\n');
-    if (out.shift() !== '0') return notRooted('the Homebrew Channel isn’t running as root. Root the TV, then open the Homebrew Channel once and restart the TV.');
+    var uid = out.shift();
+    if (uid !== '0') return notRooted('the Homebrew Channel isn’t running as root (user id ' + (uid || 'empty') + '). Root the TV, then open the Homebrew Channel once and restart the TV.');
     rooted = true; status('');
     current = out[0] && out[0] !== 'mounted' ? out[0] : (out.indexOf('mounted') >= 0 ? 'white' : 'original');
     if (current !== 'original' && out.indexOf('mounted') < 0) current = 'original'; /* not loaded since the last restart */
