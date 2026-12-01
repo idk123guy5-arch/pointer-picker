@@ -1,7 +1,7 @@
 # Pointr
 
 I got tired of the Magic Remote's blobby drop pointer, so I made a little app that swaps it out.
-You get a macOS-style arrow, proper arrows in 7 colours, or a Wii-style hand if you miss 2008 like I do.
+You get a macOS-style arrow, proper arrows in 7 colours, a Wii-style hand if you miss 2008 like I do, or LG's own Bean Bird (right- or left-handed).
 Pick one on the TV with the remote, and switch back to LG's pointer whenever you want.
 
 There's a page with previews of every style: https://idk123guy5-arch.github.io/pointr/
@@ -20,7 +20,7 @@ at its real size and in the spot it clicks.</sub>
 
 ## Installing
 
-1. Grab `com.idk.pointer_1.0.14_all.ipk` from [Releases](https://github.com/idk123guy5-arch/pointr/releases/latest) (it's also in `release/`).
+1. Grab `com.idk.pointer_1.0.15_all.ipk` from [Releases](https://github.com/idk123guy5-arch/pointr/releases/latest) (it's also in `release/`).
 2. Install it however you normally do: webOS Dev Manager, `ares-install`, or over SSH:
    `luna-send -n 1 luna://com.webos.appInstallService/dev/install '{"id":"com.idk.pointer","ipkUrl":"/tmp/pointer.ipk","subscribe":true}'`
 3. Open **Pointr**, pick one, press OK. It checks for root first, and tells you if something is missing.
@@ -68,7 +68,8 @@ For a picture, use `images: { normal, pressed }`, like the Wii hand does.
 
 This is a fan project. It isn't made or approved by LG or Nintendo.
 The Wii hand pictures are Nintendo's, not mine. The Classic arrow is from antiden's
-[macOS cursors for Windows](https://github.com/antiden/macOS-cursors-for-Windows) (MIT, see `macos/LICENSE.md`). Rooting your TV is on you, so be careful.
+[macOS cursors for Windows](https://github.com/antiden/macOS-cursors-for-Windows) (MIT, see `macos/LICENSE.md`). The Bean Bird cursors are by adrenochromedream on
+[rw-designer](https://www.rw-designer.com/cursor-detail/111159), released to the public domain; Bean Bird is LG's mascot. Rooting your TV is on you, so be careful.
 
 ## License
 

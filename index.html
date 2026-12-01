@@ -41,12 +41,12 @@ p.cap{color:var(--dim);font-size:14px}
     <img src="img/icon.png" alt="">
     <div>
       <h1>Pointr</h1>
-      <p class="lead">Swap the Magic Remote's blobby pointer for a proper arrow, or a Wii-style hand. Made for rooted LG TVs.</p>
+      <p class="lead">Swap the Magic Remote's blobby pointer for a proper arrow, a Wii-style hand or LG's Bean Bird. Made for rooted LG TVs.</p>
     </div>
   </header>
 
   <div class="btns">
-    <a class="btn main" href="https://github.com/idk123guy5-arch/pointr/releases/latest">Download .ipk (1.0.14)</a>
+    <a class="btn main" href="https://github.com/idk123guy5-arch/pointr/releases/latest">Download .ipk (1.0.15)</a>
     <a class="btn" href="https://github.com/idk123guy5-arch/pointr">Source code</a>
   </div>
 
@@ -72,11 +72,11 @@ p.cap{color:var(--dim);font-size:14px}
     <li>I've only tried it on webOS 10.3.1, so other versions are a gamble.</li>
   </ul>
 
-  <p class="note">A fan project, not made or approved by LG or Nintendo. The Wii hand belongs to Nintendo. Rooting your TV is on you, so be careful.</p>
+  <p class="note">A fan project, not made or approved by LG or Nintendo. The Wii hand belongs to Nintendo; Bean Bird is LG's mascot (public-domain cursors by adrenochromedream). Rooting your TV is on you, so be careful.</p>
 </main>
 <script>
 var styles = [['white','Classic'],['black','Midnight'],['blue','Ocean'],['mint','Mint'],['sunset','Sunset'],
-  ['lavender','Lavender'],['yellow','Highlighter'],['big','Big White'],['hand','Wii Hand'],['original','LG original']];
+  ['lavender','Lavender'],['yellow','Highlighter'],['big','Big White'],['hand','Wii Hand'],['bean','Bean Bird'],['beanleft','Bean Bird Left'],['original','LG original']];
 document.getElementById('grid').innerHTML = styles.map(function (s) {
   return '<div class="card"><div class="sw"><img src="img/' + s[0] + '.png" alt="' + s[1] + ' pointer"></div><span>' + s[1] + '</span></div>';
 }).join('');

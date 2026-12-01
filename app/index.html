@@ -1,31 +1,73 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Pointr</title>
 <style>
-:root{--bg:#0b0d10;--card:#151920;--line:#2a313d;--txt:#e8ecf2;--dim:#8a94a6;--acc:#5aa9ff;--ok:#4cc38a;--bad:#e5534b}
+:root{--bg:#0a0c0f;--card:#14181e;--card-hi:#1c222a;--line:#262d38;--txt:#eef1f5;--dim:#8b95a5;--acc:#5aa9ff;--ok:#4cc38a;--bad:#ff6b5e;
+  --ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
-html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--txt);font:26px/1.3 "LG Smart UI",system-ui,sans-serif}
-body{padding:64px 96px}
-h1{font-size:44px;font-weight:600}
-p.sub{color:var(--dim);margin:8px 0 40px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
-.card{background:var(--card);border-radius:20px;padding:20px;border:4px solid transparent;transition:transform .15s,border-color .15s;cursor:pointer}
-.card.focus{border-color:var(--acc);transform:scale(1.05)}
-.swatch{height:190px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#5b6472 0 50%,#2b313b 50% 100%)}
-.swatch img{max-height:160px}
-.name{margin-top:14px;font-size:26px;display:flex;justify-content:space-between;align-items:center}
-.badge{font-size:18px;color:var(--ok);border:2px solid var(--ok);border-radius:99px;padding:2px 12px}
-#status{margin-top:40px;font-size:26px;color:var(--dim);min-height:36px}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--txt);font:26px/1.35 "LG Smart UI",system-ui,sans-serif}
+body{display:grid;grid-template-columns:760px 1fr;gap:72px;padding:80px 96px}
+
+/* left: the focused pointer, large, on light and dark */
+.stage{display:flex;flex-direction:column;animation:enter .5s var(--ease) both}
+.brand{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:600;letter-spacing:.01em}
+.brand img{width:48px;height:48px;border-radius:12px}
+.view{margin-top:40px;height:440px;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;
+  box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.8)}
+.half{display:flex;align-items:center;justify-content:center;position:relative}
+.half.light{background:linear-gradient(160deg,#f4f6f9,#d9dee6)}
+.half.dark{background:linear-gradient(160deg,#2a313c,#11151b)}
+.half img{height:250px;transition:opacity .12s}
+.view.swap .half img{opacity:0}
+.half span{position:absolute;left:24px;bottom:18px;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+.half.light span{color:#5d6675}.half.dark span{color:#7d8797}
+.meta{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.meta h1{font-size:56px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.chip{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px;border-radius:99px;font-size:24px;font-weight:600;white-space:nowrap}
+.chip.go{background:var(--acc);color:#06121f}
+.chip.go b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#06121f;color:var(--acc);font-size:14px}
+.chip.on{background:rgba(76,195,138,.14);color:var(--ok);box-shadow:inset 0 0 0 2px rgba(76,195,138,.5)}
+.hint{margin-top:18px;color:var(--dim);max-width:640px}
+#status{margin-top:auto;min-height:72px;padding-top:24px;font-size:24px;color:var(--dim)}
 #status.err{color:var(--bad)}
-body.locked .grid{opacity:.35}
+
+/* right: every style */
+.pick{animation:enter .5s .08s var(--ease) both}
+.pick h2{font-size:22px;line-height:48px;font-weight:600;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:var(--card);border-radius:22px;padding:14px;cursor:pointer;position:relative;
+  box-shadow:0 0 0 1px var(--line);transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s}
+.card.focus{background:var(--card-hi);transform:translateY(-4px) scale(1.04);box-shadow:0 0 0 4px var(--acc),0 24px 40px -20px rgba(0,0,0,.9)}
+.card.press{transform:scale(.97)}
+.swatch{height:136px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#e9edf2 0 50%,#232a34 50% 100%)}
+.swatch img{max-height:112px;transition:transform .18s var(--ease)}
+.card.focus .swatch img{transform:scale(1.08)}
+.name{margin-top:12px;font-size:22px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{position:absolute;top:22px;right:22px;width:16px;height:16px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--card)}
+body.locked .grid,body.locked .view{opacity:.35}
+body.locked .chip{display:none}
+
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
-<h1>Pointr</h1>
-<p class="sub">Pick a style with the arrows, press OK. The screen goes black for a few seconds while it loads.</p>
-<div class="grid" id="grid"></div>
-<div id="status"></div>
+<section class="stage">
+  <div class="brand"><img src="icon.png" alt="">Pointr</div>
+  <div class="view" id="view">
+    <div class="half light"><img id="big1" alt=""><span>Light</span></div>
+    <div class="half dark"><img id="big2" alt=""><span>Dark</span></div>
+  </div>
+  <div class="meta"><h1 id="sname"></h1><span id="schip"></span></div>
+  <p class="hint">The screen goes dark for a few seconds while the new pointer loads. A full restart brings back LG’s pointer, unless 75-cursor is installed.</p>
+  <div id="status"></div>
+</section>
+<section class="pick">
+  <h2>Pointers</h2>
+  <div class="grid" id="grid"></div>
+</section>
 <script>
 var APP = '/media/developer/apps/usr/palm/applications/com.idk.pointer';
+var COLS = 4;
 var items = [], focus = 0, current = '', busy = false, rooted = false;
 
 function exec(cmd, cb) {
@@ -37,18 +79,36 @@ function exec(cmd, cb) {
 }
 function status(t, err) { var s = document.getElementById('status'); s.textContent = t; s.className = err ? 'err' : ''; }
 
+var shown = '';
+function stage() {
+  var it = items[focus]; if (!it) return;
+  document.getElementById('sname').textContent = it.name;
+  document.getElementById('schip').innerHTML = it.id === current ? '<span class="chip on">In use</span>'
+    : '<span class="chip go"><b>OK</b>Use this pointer</span>';
+  if (shown === it.preview) return;
+  shown = it.preview;
+  var v = document.getElementById('view'); v.classList.add('swap');
+  setTimeout(function () {
+    document.getElementById('big1').src = document.getElementById('big2').src = it.preview;
+    v.classList.remove('swap');
+  }, 120);
+}
 function draw() {
   document.getElementById('grid').innerHTML = items.map(function (it, i) {
     return '<div class="card' + (i === focus ? ' focus' : '') + '" data-i="' + i + '">' +
-      '<div class="swatch"><img src="' + it.preview + '"></div>' +
-      '<div class="name"><span>' + it.name + '</span>' + (it.id === current ? '<span class="badge">in use</span>' : '') + '</div></div>';
+      (it.id === current ? '<span class="dot" title="in use"></span>' : '') +
+      '<div class="swatch"><img src="' + it.preview + '" alt=""></div>' +
+      '<div class="name">' + it.name + '</div></div>';
   }).join('');
+  stage();
 }
 
 function apply(i) {
   if (busy) return;
   if (!rooted) return; // the status line already says why
   var it = items[i];
+  var c = document.querySelector('.card[data-i="' + i + '"]');
+  if (c) { c.classList.add('press'); setTimeout(function () { c.classList.remove('press'); }, 140); }
   busy = true;
   status('Applying ' + it.name + '…');
   exec('sh ' + APP + '/apply.sh ' + it.id, function (r) {
@@ -60,11 +120,11 @@ function apply(i) {
 }
 
 document.addEventListener('keydown', function (e) {
-  var k = e.keyCode, cols = 5, n = items.length;
+  var k = e.keyCode, n = items.length;
   if (k === 37) focus = Math.max(0, focus - 1);
   else if (k === 39) focus = Math.min(n - 1, focus + 1);
-  else if (k === 38) focus = Math.max(0, focus - cols);
-  else if (k === 40) focus = Math.min(n - 1, focus + cols);
+  else if (k === 38) focus = Math.max(0, focus - COLS);
+  else if (k === 40) focus = Math.min(n - 1, focus + COLS);
   else if (k === 13) return apply(focus);
   else return;
   e.preventDefault(); draw();
@@ -101,6 +161,8 @@ x.onload = function () {
     rooted = true; status('');
     current = out[0] && out[0] !== 'mounted' ? out[0] : (out.indexOf('mounted') >= 0 ? 'white' : 'original');
     if (current !== 'original' && out.indexOf('mounted') < 0) current = 'original'; /* not loaded since the last restart */
+    // open on the pointer in use
+    for (var i = 0; i < items.length; i++) if (items[i].id === current) focus = i;
     draw();
   });
 };
